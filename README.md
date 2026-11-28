@@ -1,6 +1,6 @@
-# Apex Bank
+# Bean Bank
 
-Apex Bank is a reference implementation of a modern banking platform built as a **Modular Monolith** using Spring Boot and Spring Modulith.
+Bean Bank is a reference implementation of a modern banking platform built as a **Modular Monolith** using Spring Boot and Spring Modulith.
 
 The project demonstrates how to build a production-oriented application using clear module boundaries, event-driven collaboration between slices, database migrations per module, JWT-based security.
 
