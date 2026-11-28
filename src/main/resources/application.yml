@@ -34,6 +34,7 @@ spring:
 
 mybatis:
   mapper-locations: classpath*:com/apex/beanbank/**/mapper/*.xml
+  type-handlers-package: com.apex.beanbank.common.persistence
   configuration:
     map-underscore-to-camel-case: true
     default-enum-type-handler: org.apache.ibatis.type.EnumTypeHandler

@@ -4,6 +4,7 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 src/main/resources/certs/
+/http/http-client.private.env.json
 
 ### STS ###
 .apt_generated

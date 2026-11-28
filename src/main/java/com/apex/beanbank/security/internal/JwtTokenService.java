@@ -1,6 +1,6 @@
 package com.apex.beanbank.security.internal;
 
-import com.apex.beanbank.security.internal.ApexUserDetailsService.ApexUserPrincipal;
+import com.apex.beanbank.security.ApexUserPrincipal;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;

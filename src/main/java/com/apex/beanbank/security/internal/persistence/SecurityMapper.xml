@@ -6,22 +6,14 @@
 <mapper namespace="com.apex.beanbank.security.internal.persistence.SecurityMapper">
 
     <resultMap id="authUserResultMap" type="com.apex.beanbank.security.internal.persistence.AuthUserRecord">
-        <!-- 1. Scalar constructor arguments -->
         <constructor>
             <idArg column="user_id" javaType="java.util.UUID"/>
             <arg column="email" javaType="java.lang.String"/>
             <arg column="password_hash" javaType="java.lang.String"/>
             <arg column="status" javaType="com.apex.beanbank.security.internal.CredentialStatus"/>
+            <arg column="role_name" javaType="java.util.List" select="selectRolesByUserId"/>
+            <arg column="permission_name" javaType="java.util.List" select="selectPermissionsByUserId"/>
         </constructor>
-
-        <!-- 2. Collections matched by record component name -->
-        <collection property="roles" ofType="java.lang.String">
-            <result column="role_name"/>
-        </collection>
-
-        <collection property="permissions" ofType="java.lang.String">
-            <result column="permission_name"/>
-        </collection>
     </resultMap>
 
     <select id="findAuthUserByEmail" resultMap="authUserResultMap">
@@ -53,11 +45,11 @@
         VALUES (#{userId}, LOWER(#{email}), #{passwordHash}, #{status})
     </insert>
 
-    <insert id="assignDefaultCustomerRole">
+    <insert id="assignRoleByName">
         INSERT INTO security_mgmt.user_roles (user_id, role_id)
         SELECT #{userId}, id
         FROM security_mgmt.roles
-        WHERE name = 'CUSTOMER'
+        WHERE name = #{roleName}
     </insert>
 
     <select id="findPermissionsByRoleNames" resultType="java.lang.String">

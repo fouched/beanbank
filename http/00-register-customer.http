@@ -1,0 +1,11 @@
+### Register Customer
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}",
+  "firstName": "{{first_name}}",
+  "lastName": "{{last_name}}",
+  "role": "CUSTOMER"
+}

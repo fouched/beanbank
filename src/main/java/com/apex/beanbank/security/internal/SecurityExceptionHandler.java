@@ -66,4 +66,13 @@ class SecurityExceptionHandler {
         problem.setProperty("errors", fieldErrors);
         return problem;
     }
+
+    @ExceptionHandler(InvalidRoleRegistrationException.class)
+    ProblemDetail handleInvalidRole(InvalidRoleRegistrationException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        problem.setTitle("Invalid Registration Role");
+        problem.setType(URI.create("https://beanbank.apex"));
+        return problem;
+    }
+
 }

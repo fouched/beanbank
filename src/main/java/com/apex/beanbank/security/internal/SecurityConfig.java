@@ -1,7 +1,7 @@
 package com.apex.beanbank.security.internal;
 
+import com.apex.beanbank.security.ApexUserPrincipal;
 import com.apex.beanbank.security.HasPermission;
-import com.apex.beanbank.security.internal.ApexUserDetailsService.ApexUserPrincipal;
 import com.nimbusds.jose.jwk.JWKSet;
 import com.nimbusds.jose.jwk.RSAKey;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;

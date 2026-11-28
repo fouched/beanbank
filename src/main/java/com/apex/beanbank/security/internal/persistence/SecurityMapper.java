@@ -22,7 +22,7 @@ public interface SecurityMapper {
             @Param("status") CredentialStatus status
     );
 
-    void assignDefaultCustomerRole(@Param("userId") UUID userId);
+    void assignRoleByName(@Param("userId") UUID userId, @Param("roleName") String roleName);
 
     Set<String> findPermissionsByRoleNames(@Param("roleNames") Set<String> roleNames);
 }
