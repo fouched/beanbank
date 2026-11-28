@@ -1,0 +1,5 @@
+CREATE SCHEMA IF NOT EXISTS user_mgmt;
+CREATE SCHEMA IF NOT EXISTS account_mgmt;
+CREATE SCHEMA IF NOT EXISTS transaction_mgmt;
+CREATE SCHEMA IF NOT EXISTS security_mgmt;
+CREATE SCHEMA IF NOT EXISTS notification_mgmt;

@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: beanbank
+  datasource:
+    url: jdbc:postgresql://localhost:5432/apex
+    username: ${DB_USERNAME:apex}
+    password: ${DB_PASSWORD:apex}
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    enabled: true
+    schemas: public,security_mgmt,user_mgmt,account_mgmt,transaction_mgmt,notification_mgmt
+    default-schema: public
+    baseline-on-migrate: true
+    locations: classpath:db/migration # Keep wildcard-free!
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  cache:
+    cache-names:
+      - rolePermissions
+    caffeine:
+      spec: maximumSize=100,expireAfterWrite=60m
+  modulith:
+    runtime:
+      flyway-enabled: true
+    events:
+      jdbc:
+        schema-initialization:
+          enabled: false # Set to false so Flyway owns the event_publication DDL in __root
+
+mybatis:
+  mapper-locations: classpath*:com/apex/beanbank/**/mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    default-enum-type-handler: org.apache.ibatis.type.EnumTypeHandler
+
+apex:
+  security:
+    jwt:
+      issuer: "https://beanbank.apex"
+      access-token-ttl: 15m
+      public-key: classpath:certs/public.pem
+      private-key: classpath:certs/private.pem
+
+debug: false
