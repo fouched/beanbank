@@ -2,7 +2,7 @@
 
 Bean Bank is a reference implementation of a modern banking platform built as a **Modular Monolith** using Spring Boot and Spring Modulith.
 
-The project demonstrates how to build a production-oriented application using clear module boundaries, event-driven collaboration between slices, database migrations per module, JWT-based security.
+The project demonstrates how to build a production-oriented application using clear module boundaries, event-driven collaboration between slices, database migrations per module and JWT-based security.
 
 The goal is not to showcase every Spring feature, but rather to provide a pragmatic architecture that remains simple, maintainable, and easy to evolve.
 
