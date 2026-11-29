@@ -5,38 +5,27 @@
 
 <mapper namespace="com.apex.beanbank.security.internal.persistence.SecurityMapper">
 
-    <resultMap id="authUserResultMap" type="com.apex.beanbank.security.internal.persistence.AuthUserRecord">
-        <constructor>
-            <idArg column="user_id" javaType="java.util.UUID"/>
-            <arg column="email" javaType="java.lang.String"/>
-            <arg column="password_hash" javaType="java.lang.String"/>
-            <arg column="status" javaType="com.apex.beanbank.security.internal.CredentialStatus"/>
-            <arg column="role_name" javaType="java.util.List" select="selectRolesByUserId"/>
-            <arg column="permission_name" javaType="java.util.List" select="selectPermissionsByUserId"/>
-        </constructor>
-    </resultMap>
-
-    <select id="findAuthUserByEmail" resultMap="authUserResultMap">
+    <select id="findCredentialsByEmail" resultType="com.apex.beanbank.security.internal.persistence.AuthCredentialsRecord">
         SELECT
-        uc.user_id,
-        uc.email,
-        uc.password_hash,
-        uc.status,
-        r.name AS role_name,
-        p.name AS permission_name
+            uc.user_id,
+            uc.email,
+            uc.password_hash,
+            uc.status
         FROM security_mgmt.user_credentials uc
-        LEFT JOIN security_mgmt.user_roles ur ON uc.user_id = ur.user_id
-        LEFT JOIN security_mgmt.roles r ON ur.role_id = r.id
-        LEFT JOIN security_mgmt.role_permissions rp ON r.id = rp.role_id
-        LEFT JOIN security_mgmt.permissions p ON rp.permission_id = p.id
         WHERE LOWER(uc.email) = LOWER(#{email})
+    </select>
+
+    <select id="findRolesByUserId" resultType="string">
+        SELECT r.name FROM security_mgmt.roles r
+            JOIN security_mgmt.user_roles ur ON ur.role_id = r.id
+        WHERE ur.user_id = #{userId}
     </select>
 
     <select id="existsByEmail" resultType="boolean">
         SELECT EXISTS (
-        SELECT 1
-        FROM security_mgmt.user_credentials
-        WHERE LOWER(email) = LOWER(#{email})
+            SELECT 1
+            FROM security_mgmt.user_credentials
+            WHERE LOWER(email) = LOWER(#{email})
         )
     </select>
 
@@ -52,11 +41,11 @@
         WHERE name = #{roleName}
     </insert>
 
-    <select id="findPermissionsByRoleNames" resultType="java.lang.String">
+    <select id="findPermissionsByRoleNames" resultType="string">
         SELECT DISTINCT p.name
         FROM security_mgmt.permissions p
-        JOIN security_mgmt.role_permissions rp ON p.id = rp.permission_id
-        JOIN security_mgmt.roles r ON rp.role_id = r.id
+            JOIN security_mgmt.role_permissions rp ON p.id = rp.permission_id
+            JOIN security_mgmt.roles r ON rp.role_id = r.id
         WHERE r.name IN
         <foreach item="roleName" collection="roleNames" open="(" separator="," close=")">
             #{roleName}

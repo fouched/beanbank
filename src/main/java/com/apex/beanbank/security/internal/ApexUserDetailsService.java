@@ -20,10 +20,20 @@ class ApexUserDetailsService implements UserDetailsService {
 
     @Transactional(readOnly = true)
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        AuthUserRecord record = securityMapper.findAuthUserByEmail(email)
+        var credentials = securityMapper.findCredentialsByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + email));
 
-        return new ApexUserPrincipal(record);
+        var roles = securityMapper.findRolesByUserId(credentials.userId());
+
+        return new ApexUserPrincipal(
+                new AuthUserRecord(
+                        credentials.userId(),
+                        credentials.email(),
+                        credentials.passwordHash(),
+                        credentials.status(),
+                        roles
+                )
+        );
     }
 
 }

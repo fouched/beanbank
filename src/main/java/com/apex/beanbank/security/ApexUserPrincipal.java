@@ -35,12 +35,7 @@ public record ApexUserPrincipal(
                     .map(r -> new SimpleGrantedAuthority("ROLE_" + r))
                     .forEach(auths::add);
         }
-        if (record.permissions() != null) {
-            record.permissions().stream()
-                    .filter(Objects::nonNull)
-                    .map(SimpleGrantedAuthority::new)
-                    .forEach(auths::add);
-        }
+
         return List.copyOf(auths);
     }
 

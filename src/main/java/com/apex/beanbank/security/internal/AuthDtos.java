@@ -34,7 +34,7 @@ record LoginRequest(
 ) {}
 
 record AuthTokenResponse(
-        String accessToken,
+        String token,
         String tokenType,
         long expiresInSeconds
 ) {

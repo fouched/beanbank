@@ -10,6 +10,5 @@ public record AuthUserRecord(
         String email,
         String passwordHash,
         CredentialStatus status,
-        List<String> roles,
-        List<String> permissions
+        List<String> roles
 ) {}

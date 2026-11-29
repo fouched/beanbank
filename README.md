@@ -11,7 +11,6 @@ The goal is not to showcase every Spring feature, but rather to provide a pragma
 ## Architectural Principles
 
 Apex follows a number of deliberate design decisions:
-
 - Modular Monolith instead of Microservices
 - Spring Modulith for module boundaries and documentation
 - MyBatis for explicit SQL and data access

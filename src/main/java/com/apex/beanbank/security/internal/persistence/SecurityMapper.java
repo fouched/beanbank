@@ -4,6 +4,7 @@ import com.apex.beanbank.security.internal.CredentialStatus;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -11,7 +12,9 @@ import java.util.UUID;
 @Mapper
 public interface SecurityMapper {
 
-    Optional<AuthUserRecord> findAuthUserByEmail(@Param("email") String email);
+    Optional<AuthCredentialsRecord> findCredentialsByEmail(@Param("email") String email);
+
+    List<String> findRolesByUserId(@Param("userId") UUID userId);
 
     boolean existsByEmail(@Param("email") String email);
 
