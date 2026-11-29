@@ -65,7 +65,8 @@ class AccountService {
                 .orElseThrow(() -> new AccountNotFoundException(accountNumber));
 
         if (!account.getUserId().equals(callerUserId)) {
-            throw new AccessDeniedException("You do not have access to this account.");
+            // return generic 404 so attackers cannot enumerate valid account numbers
+            throw new AccountNotFoundException(accountNumber);
         }
         return account;
     }
