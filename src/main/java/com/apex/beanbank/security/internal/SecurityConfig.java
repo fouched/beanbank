@@ -6,6 +6,8 @@ import com.nimbusds.jose.jwk.JWKSet;
 import com.nimbusds.jose.jwk.RSAKey;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import org.springframework.aop.Advisor;
+import org.springframework.aop.Pointcut;
+import org.springframework.aop.support.ComposablePointcut;
 import org.springframework.aop.support.annotation.AnnotationMatchingPointcut;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -91,7 +93,9 @@ class SecurityConfig {
 
     @Bean
     JwtDecoder jwtDecoder() {
-        return NimbusJwtDecoder.withPublicKey(jwtProperties.publicKey()).build();
+        NimbusJwtDecoder decoder = NimbusJwtDecoder.withPublicKey(jwtProperties.publicKey()).build();
+        decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer(jwtProperties.issuer()));
+        return decoder;
     }
 
     @Bean
@@ -113,10 +117,14 @@ class SecurityConfig {
     }
 
     @Bean
-    Advisor hasPermissionMethodInterceptor(PermissionAuthorizationManager manager) {
-        AnnotationMatchingPointcut pointcut = new AnnotationMatchingPointcut(null, HasPermission.class, true);
+    Advisor permissionAuthorizationAdvisor(PermissionAuthorizationManager manager) {
+        Pointcut methodPointcut = new AnnotationMatchingPointcut(null, HasPermission.class, true);
+        Pointcut classPointcut = new AnnotationMatchingPointcut(HasPermission.class, true);
+        Pointcut combinedPointcut = new ComposablePointcut(methodPointcut).union(classPointcut);
+
+
         AuthorizationManagerBeforeMethodInterceptor interceptor =
-                new AuthorizationManagerBeforeMethodInterceptor(pointcut, manager);
+                new AuthorizationManagerBeforeMethodInterceptor(combinedPointcut, manager);
         interceptor.setOrder(AuthorizationInterceptorsOrder.PRE_AUTHORIZE.getOrder() - 1);
         return interceptor;
     }

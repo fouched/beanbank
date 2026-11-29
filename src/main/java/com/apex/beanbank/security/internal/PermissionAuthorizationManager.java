@@ -30,7 +30,7 @@ class PermissionAuthorizationManager implements AuthorizationManager<MethodInvoc
             annotation = AnnotationUtils.findAnnotation(invocation.getThis().getClass(), HasPermission.class);
         }
         if (annotation == null) {
-            return new AuthorizationDecision(true);
+            return new AuthorizationDecision(false);
         }
 
         Authentication auth = authentication.get();
