@@ -6,7 +6,7 @@ import java.util.UUID;
 
 public record AuthCredentialsRecord(
         UUID userId,
-        String email,
+        String username,
         String passwordHash,
         CredentialStatus status
 ) {}

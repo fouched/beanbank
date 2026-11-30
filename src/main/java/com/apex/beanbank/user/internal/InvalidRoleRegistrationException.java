@@ -1,4 +1,4 @@
-package com.apex.beanbank.security.internal;
+package com.apex.beanbank.user.internal;
 
 class InvalidRoleRegistrationException extends RuntimeException {
     InvalidRoleRegistrationException(String role) {

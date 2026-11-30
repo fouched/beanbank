@@ -1,5 +1,5 @@
 ### Register Customer
-POST {{host}}/api/auth/register
+POST {{host}}/api/users/register
 Content-Type: application/json
 
 {

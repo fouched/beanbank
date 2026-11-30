@@ -18,7 +18,5 @@ interface AccountRepository extends JpaRepository<Account, UUID> {
 
     Optional<Account> findByAccountNumber(String accountNumber);
 
-    List<Account> findAllByUserEmailIgnoreCase(String email);
-
     Page<Account> findAll(Pageable pageable);
 }

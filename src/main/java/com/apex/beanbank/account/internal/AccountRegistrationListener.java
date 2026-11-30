@@ -1,6 +1,6 @@
 package com.apex.beanbank.account.internal;
 
-import com.apex.beanbank.security.UserRegisteredEvent;
+import com.apex.beanbank.user.UserRegisteredEvent;
 import org.springframework.modulith.events.ApplicationModuleListener;
 import org.springframework.stereotype.Component;
 
@@ -15,6 +15,6 @@ class AccountRegistrationListener {
 
     @ApplicationModuleListener
     void on(UserRegisteredEvent event) {
-        accountService.createStarterAccountForUser(event.userId(), event.email());
+        accountService.createStarterAccountForUser(event.userId());
     }
 }

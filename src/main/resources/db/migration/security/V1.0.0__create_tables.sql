@@ -1,6 +1,6 @@
 CREATE TABLE security_mgmt.user_credentials (
     user_id       UUID PRIMARY KEY, -- Logical reference to user_mgmt.users(id)
-    email         TEXT UNIQUE NOT NULL, -- Denormalized login identifier for fast auth lookup
+    username      TEXT UNIQUE NOT NULL, -- Authentication login identifier
     password_hash TEXT NOT NULL,
     status        VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
     created_at    TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,

@@ -39,7 +39,7 @@ class JwtTokenService {
                 .issuedAt(now)
                 .expiresAt(now.plus(jwtProperties.accessTokenTtl()))
                 .subject(principal.userId().toString())
-                .claim("email", principal.email())
+                .claim("username", principal.username())
                 .claim("roles", roles)
                 .build();
 

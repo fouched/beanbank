@@ -8,7 +8,6 @@ import java.util.UUID;
 record AccountResponse(
         UUID id,
         UUID userId,
-        String userEmail,
         String accountNumber,
         BigDecimal balance,
         Currency currency,
@@ -20,7 +19,6 @@ record AccountResponse(
         return new AccountResponse(
                 account.getId(),
                 account.getUserId(),
-                account.getUserEmail(),
                 account.getAccountNumber(),
                 account.getBalance(),
                 account.getCurrency(),

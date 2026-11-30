@@ -56,7 +56,7 @@ class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/login", "/api/auth/register").permitAll()
+                        .requestMatchers("/api/auth/login", "/api/users/register").permitAll()
                         .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2
@@ -73,7 +73,7 @@ class SecurityConfig {
     Converter<Jwt, AbstractAuthenticationToken> jwtAuthenticationConverter() {
         return jwt -> {
             UUID userId = UUID.fromString(jwt.getSubject());
-            String email = jwt.getClaimAsString("email");
+            String username = jwt.getClaimAsString("username");
             List<String> roles = jwt.getClaimAsStringList("roles");
 
             List<GrantedAuthority> authorities = (roles == null)
@@ -85,7 +85,7 @@ class SecurityConfig {
 
             ApexUserPrincipal principal = new ApexUserPrincipal(
                     userId,
-                    email,
+                    username,
                     "", // Password hash is never stored in or needed from a validated JWT
                     CredentialStatus.ACTIVE,
                     authorities

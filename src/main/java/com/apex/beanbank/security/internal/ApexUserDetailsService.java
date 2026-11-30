@@ -18,22 +18,22 @@ class ApexUserDetailsService implements UserDetailsService {
         this.securityMapper = securityMapper;
     }
 
+    @Override
     @Transactional(readOnly = true)
-    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        var credentials = securityMapper.findCredentialsByEmail(email)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + email));
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        var credentials = securityMapper.findCredentialsByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
 
         var roles = securityMapper.findRolesByUserId(credentials.userId());
 
         return new ApexUserPrincipal(
                 new AuthUserRecord(
                         credentials.userId(),
-                        credentials.email(),
+                        credentials.username(),
                         credentials.passwordHash(),
                         credentials.status(),
                         roles
                 )
         );
     }
-
 }

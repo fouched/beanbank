@@ -5,33 +5,17 @@
 
 <mapper namespace="com.apex.beanbank.security.internal.persistence.SecurityMapper">
 
-    <select id="findCredentialsByEmail" resultType="com.apex.beanbank.security.internal.persistence.AuthCredentialsRecord">
-        SELECT
-            uc.user_id,
-            uc.email,
-            uc.password_hash,
-            uc.status
-        FROM security_mgmt.user_credentials uc
-        WHERE LOWER(uc.email) = LOWER(#{email})
-    </select>
-
-    <select id="findRolesByUserId" resultType="string">
-        SELECT r.name FROM security_mgmt.roles r
-            JOIN security_mgmt.user_roles ur ON ur.role_id = r.id
-        WHERE ur.user_id = #{userId}
-    </select>
-
-    <select id="existsByEmail" resultType="boolean">
+    <select id="existsByUsername" resultType="boolean">
         SELECT EXISTS (
-            SELECT 1
-            FROM security_mgmt.user_credentials
-            WHERE LOWER(email) = LOWER(#{email})
+        SELECT 1
+        FROM security_mgmt.user_credentials
+        WHERE LOWER(username) = LOWER(#{username})
         )
     </select>
 
     <insert id="insertUserCredentials">
-        INSERT INTO security_mgmt.user_credentials (user_id, email, password_hash, status)
-        VALUES (#{userId}, LOWER(#{email}), #{passwordHash}, #{status})
+        INSERT INTO security_mgmt.user_credentials (user_id, username, password_hash, status)
+        VALUES (#{userId}, LOWER(#{username}), #{passwordHash}, #{status})
     </insert>
 
     <insert id="assignRoleByName">
@@ -41,11 +25,29 @@
         WHERE name = #{roleName}
     </insert>
 
+    <select id="findCredentialsByUsername"
+            resultType="com.apex.beanbank.security.internal.persistence.AuthCredentialsRecord">
+        SELECT
+        user_id       AS userId,
+        username      AS username,
+        password_hash AS passwordHash,
+        status        AS status
+        FROM security_mgmt.user_credentials
+        WHERE LOWER(username) = LOWER(#{username})
+    </select>
+
+    <select id="findRolesByUserId" resultType="string">
+        SELECT r.name
+        FROM security_mgmt.roles r
+        JOIN security_mgmt.user_roles ur ON r.id = ur.role_id
+        WHERE ur.user_id = #{userId}
+    </select>
+
     <select id="findPermissionsByRoleNames" resultType="string">
         SELECT DISTINCT p.name
         FROM security_mgmt.permissions p
-            JOIN security_mgmt.role_permissions rp ON p.id = rp.permission_id
-            JOIN security_mgmt.roles r ON rp.role_id = r.id
+        JOIN security_mgmt.role_permissions rp ON p.id = rp.permission_id
+        JOIN security_mgmt.roles r ON rp.role_id = r.id
         WHERE r.name IN
         <foreach item="roleName" collection="roleNames" open="(" separator="," close=")">
             #{roleName}

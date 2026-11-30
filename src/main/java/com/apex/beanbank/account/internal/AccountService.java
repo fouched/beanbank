@@ -1,6 +1,7 @@
 package com.apex.beanbank.account.internal;
 
 import com.apex.beanbank.account.AccountOpenedEvent;
+import com.apex.beanbank.user.UserDirectory;
 import com.fasterxml.uuid.Generators;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,15 +23,21 @@ class AccountService {
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private final AccountRepository accountRepository;
+    private final UserDirectory userDirectory;
     private final ApplicationEventPublisher events;
 
-    AccountService(AccountRepository accountRepository, ApplicationEventPublisher events) {
+    AccountService(
+            AccountRepository accountRepository,
+            UserDirectory userDirectory,
+            ApplicationEventPublisher events
+    ) {
         this.accountRepository = accountRepository;
+        this.userDirectory = userDirectory;
         this.events = events;
     }
 
     @Transactional
-    public void createStarterAccountForUser(UUID userId, String email) {
+    public void createStarterAccountForUser(UUID userId) {
         if (accountRepository.existsByUserId(userId)) {
             log.debug("Starter account already exists for userId={}, skipping idempotently.", userId);
             return;
@@ -39,13 +46,12 @@ class AccountService {
         UUID accountId = Generators.timeBasedEpochGenerator().generate();
         String accountNumber = generateUniqueAccountNumber();
 
-        Account account = Account.openStarterAccount(accountId, userId, email, accountNumber);
+        Account account = Account.openStarterAccount(accountId, userId, accountNumber);
         accountRepository.save(account);
 
         events.publishEvent(new AccountOpenedEvent(
                 account.getId(),
                 account.getUserId(),
-                account.getUserEmail(),
                 account.getAccountNumber(),
                 account.getAccountType().name(),
                 account.getCurrency().name(),
@@ -73,7 +79,9 @@ class AccountService {
     @Transactional(readOnly = true)
     public List<Account> search(String accountNumber, String email) {
         if (email != null && !email.isBlank()) {
-            return accountRepository.findAllByUserEmailIgnoreCase(email.trim());
+            return userDirectory.findUserIdByEmail(email.trim())
+                    .map(accountRepository::findAllByUserId)
+                    .orElseGet(List::of);
         }
         if (accountNumber != null && !accountNumber.isBlank()) {
             return accountRepository.findByAccountNumber(accountNumber.trim())
@@ -98,7 +106,6 @@ class AccountService {
 
     private String generateUniqueAccountNumber() {
         for (int attempt = 0; attempt < 20; attempt++) {
-            // Mirrors Go logic: 10_000_000_000 + offset -> guaranteed 11-digit number starting with 1-9
             long digits = 10_000_000_000L + RANDOM.nextLong(90_000_000_000L);
             String candidate = String.format("%011d", digits);
 

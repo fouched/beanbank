@@ -11,7 +11,7 @@ import java.util.*;
 // Custom UserDetails carrying the UUIDv7 userId so controllers don't need extra DB lookups
 public record ApexUserPrincipal(
         UUID userId,
-        String email,
+        String username,
         String passwordHash,
         CredentialStatus status,
         List<GrantedAuthority> authorities
@@ -20,7 +20,7 @@ public record ApexUserPrincipal(
     public ApexUserPrincipal(AuthUserRecord record) {
         this(
                 record.userId(),
-                record.email(),
+                record.username(),
                 record.passwordHash(),
                 record.status(),
                 buildAuthorities(record)
@@ -41,7 +41,7 @@ public record ApexUserPrincipal(
 
     @Override public Collection<? extends GrantedAuthority> getAuthorities() { return authorities; }
     @Override public String getPassword() { return passwordHash; }
-    @Override public String getUsername() { return email; }
+    @Override public String getUsername() { return username; }
     @Override public boolean isAccountNonLocked() { return status != CredentialStatus.LOCKED; }
     @Override public boolean isEnabled() { return status != CredentialStatus.DISABLED; }
 }
