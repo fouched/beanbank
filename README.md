@@ -162,7 +162,11 @@ BeanbankApplication
 
 Flyway migrations will execute automatically during startup.
 
-Additional once-off setup up scripts are excluded from migrations by design. Please see SETUP.md
+Additional once-off setup up scripts are excluded from migrations by design. 
+
+Please see SETUP.md 
+
+<b>Note:</b> Must be run after initial migrations are applied on application startup.</b>
 
 ---
 
