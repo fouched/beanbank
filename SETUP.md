@@ -15,27 +15,27 @@ Replace credentials as required
 -- SSSS = sequence
 
 INSERT INTO security_mgmt.roles (id, name) VALUES
-    ('01900000-0000-0001-0001-000000000001', 'ADMIN'),
-    ('01900000-0000-0001-0001-000000000002', 'CUSTOMER')
+                                               ('01900000-0000-0001-0001-000000000001', 'ADMIN'),
+                                               ('01900000-0000-0001-0001-000000000002', 'CUSTOMER')
 ON CONFLICT (name) DO NOTHING;
 
 -- 2. Seed Permissions
 INSERT INTO security_mgmt.permissions (id, name) VALUES
-    -- user permissions                                              
-    ('01900000-0000-0002-0001-000000000001', 'user.read.own'),
-    ('01900000-0000-0002-0001-000000000002', 'user.read.all'),
-    ('01900000-0000-0002-0002-000000000001', 'user.update'),
-    ('01900000-0000-0002-0003-000000000001', 'user.delete'),
-    ('01900000-0000-0002-0004-000000000001', 'user.search'),
-    ('01900000-0000-0002-0005-000000000001', 'user.stats'),
-    ('01900000-0000-0002-0006-000000000001', 'user.revoke'),
-    -- account permissions
-    ('01900000-0000-0003-0001-000000000001', 'account.read.own'),
-    ('01900000-0000-0003-0001-000000000002', 'account.read.all'),
-    ('01900000-0000-0003-0002-000000000001', 'account.update'),
-    ('01900000-0000-0003-0003-000000000001', 'account.delete'),
-    ('01900000-0000-0003-0004-000000000001', 'account.search'),
-    ('01900000-0000-0003-0005-000000000001', 'account.stats')
+                                                     -- user permissions
+                                                     ('01900000-0000-0002-0001-000000000001', 'user.read.own'),
+                                                     ('01900000-0000-0002-0001-000000000002', 'user.read.all'),
+                                                     ('01900000-0000-0002-0002-000000000001', 'user.update'),
+                                                     ('01900000-0000-0002-0003-000000000001', 'user.delete'),
+                                                     ('01900000-0000-0002-0004-000000000001', 'user.search'),
+                                                     ('01900000-0000-0002-0005-000000000001', 'user.stats'),
+                                                     ('01900000-0000-0002-0006-000000000001', 'user.revoke'),
+                                                     -- account permissions
+                                                     ('01900000-0000-0003-0001-000000000001', 'account.read.own'),
+                                                     ('01900000-0000-0003-0001-000000000002', 'account.read.all'),
+                                                     ('01900000-0000-0003-0002-000000000001', 'account.update'),
+                                                     ('01900000-0000-0003-0003-000000000001', 'account.delete'),
+                                                     ('01900000-0000-0003-0004-000000000001', 'account.search'),
+                                                     ('01900000-0000-0003-0005-000000000001', 'account.stats')
 ON CONFLICT (name) DO NOTHING;
 
 -- 3. Assign All Permissions to ADMIN
@@ -67,14 +67,14 @@ ON CONFLICT DO NOTHING;
 WITH admin_seed AS (
     SELECT
         '01900000-0000-7000-8000-000000000099'::UUID AS user_id,
-        'me@somewhere.com' AS email,
+        'fouched@gmail.com' AS username,
         -- Replace with output of new BCryptPasswordEncoder(12).encode("SecurePass123")
         '$2a$12$mIQBnsmUA3IMRWwpD8eg6e4NDqOrasjKUrs27eL8d/J0FuaNQ9v5y' AS password_hash
 )
-INSERT INTO security_mgmt.user_credentials (user_id, email, password_hash, status)
-SELECT user_id, email, password_hash, 'ACTIVE'
+INSERT INTO security_mgmt.user_credentials (user_id, username, password_hash, status)
+SELECT user_id, username, password_hash, 'ACTIVE'
 FROM admin_seed
-ON CONFLICT (email) DO NOTHING;
+ON CONFLICT (username) DO NOTHING;
 
 INSERT INTO security_mgmt.user_roles (user_id, role_id)
 SELECT '01900000-0000-7000-8000-000000000099'::UUID, r.id
@@ -85,9 +85,9 @@ ON CONFLICT DO NOTHING;
 INSERT INTO user_mgmt.users (id, email, first_name, last_name, status)
 VALUES (
            '01900000-0000-7000-8000-000000000099'::UUID,
-           'me@somewhere.com',
-           'me',
-           'somewhere',
+           'fouched@gmail.com',
+           'Fouche',
+           'du Preez',
            'ACTIVE'
        )
 ON CONFLICT (email) DO NOTHING;
