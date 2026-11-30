@@ -10,9 +10,10 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 @Service
-public class JwtTokenService {
+class JwtTokenService {
 
     private final JwtEncoder jwtEncoder;
     private final JwtProperties jwtProperties;
@@ -33,6 +34,7 @@ public class JwtTokenService {
                 .toList();
 
         JwtClaimsSet claims = JwtClaimsSet.builder()
+                .id(UUID.randomUUID().toString())
                 .issuer(jwtProperties.issuer())
                 .issuedAt(now)
                 .expiresAt(now.plus(jwtProperties.accessTokenTtl()))

@@ -1,0 +1,8 @@
+
+apex:
+  security:
+    jwt:
+      issuer: "https://beanbank.apex"
+      access-token-ttl: 15m
+      public-key: classpath:certs/public.pem
+      private-key: classpath:certs/private.pem

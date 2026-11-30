@@ -1,28 +1,41 @@
 # Setup
 
 ## Initial security setup
-Replace credential as required
+Replace credentials as required
 ```postgresql
--- 1. Seed Roles (Fixed deterministic UUIDs for system roles)
+-- 1. Seed UUID - a convention only.
+-- Used for readability and collision avoidance.
+-- Application logic must never infer meaning from UUID values.
+--
+-- format:
+-- 01900000-0000-MMMM-AAAA-SSSSSSSSSSSS
+--
+-- MMMM = module
+-- AAAA = action
+-- SSSS = sequence
+
 INSERT INTO security_mgmt.roles (id, name) VALUES
-    ('01900000-0000-7000-8000-000000000001', 'ADMIN'),
-    ('01900000-0000-7000-8000-000000000002', 'CUSTOMER')
+    ('01900000-0000-0001-0001-000000000001', 'ADMIN'),
+    ('01900000-0000-0001-0001-000000000002', 'CUSTOMER')
 ON CONFLICT (name) DO NOTHING;
 
 -- 2. Seed Permissions
 INSERT INTO security_mgmt.permissions (id, name) VALUES
-    ('01900000-0000-7000-8001-000000000001', 'user.read.own'),
-    ('01900000-0000-7000-8001-000000000002', 'user.read.all'),
-    ('01900000-0000-7000-8001-000000000003', 'user.update'),
-    ('01900000-0000-7000-8001-000000000004', 'user.delete'),
-    ('01900000-0000-7000-8001-000000000005', 'user.search'),
-    ('01900000-0000-7000-8001-000000000006', 'user.stats'),
-    ('01900000-0000-7000-8001-000000000007', 'account.read.own'),
-    ('01900000-0000-7000-8001-000000000008', 'account.read.all'),
-    ('01900000-0000-7000-8001-000000000009', 'account.update'),
-    ('01900000-0000-7000-8001-000000000010', 'account.delete'),
-    ('01900000-0000-7000-8001-000000000011', 'account.search'),
-    ('01900000-0000-7000-8001-000000000012', 'account.stats')
+    -- user permissions                                              
+    ('01900000-0000-0002-0001-000000000001', 'user.read.own'),
+    ('01900000-0000-0002-0001-000000000002', 'user.read.all'),
+    ('01900000-0000-0002-0002-000000000001', 'user.update'),
+    ('01900000-0000-0002-0003-000000000001', 'user.delete'),
+    ('01900000-0000-0002-0004-000000000001', 'user.search'),
+    ('01900000-0000-0002-0005-000000000001', 'user.stats'),
+    ('01900000-0000-0002-0006-000000000001', 'user.revoke'),
+    -- account permissions
+    ('01900000-0000-0003-0001-000000000001', 'account.read.own'),
+    ('01900000-0000-0003-0001-000000000002', 'account.read.all'),
+    ('01900000-0000-0003-0002-000000000001', 'account.update'),
+    ('01900000-0000-0003-0003-000000000001', 'account.delete'),
+    ('01900000-0000-0003-0004-000000000001', 'account.search'),
+    ('01900000-0000-0003-0005-000000000001', 'account.stats')
 ON CONFLICT (name) DO NOTHING;
 
 -- 3. Assign All Permissions to ADMIN

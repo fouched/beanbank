@@ -52,4 +52,10 @@
         </foreach>
     </select>
 
+    <update id="updateCredentialStatus">
+        UPDATE security_mgmt.user_credentials
+        SET status = #{status}
+        WHERE user_id = #{userId}
+    </update>
+
 </mapper>

@@ -30,19 +30,22 @@ class AuthService {
     private final JwtTokenService jwtTokenService;
     private final AuthenticationManager authenticationManager;
     private final ApplicationEventPublisher events;
+    private final TokenDenylistService tokenDenylistService;
 
     AuthService(
             SecurityMapper securityMapper,
             PasswordEncoder passwordEncoder,
             JwtTokenService jwtTokenService,
             AuthenticationManager authenticationManager,
-            ApplicationEventPublisher events
+            ApplicationEventPublisher events,
+            TokenDenylistService tokenDenylistService
     ) {
         this.securityMapper = securityMapper;
         this.passwordEncoder = passwordEncoder;
         this.jwtTokenService = jwtTokenService;
         this.authenticationManager = authenticationManager;
         this.events = events;
+        this.tokenDenylistService = tokenDenylistService;
     }
 
     @Transactional
@@ -96,5 +99,14 @@ class AuthService {
             throw new InvalidRoleRegistrationException(requestedRole);
         }
         return normalized;
+    }
+
+    @Transactional
+    public void revokeUserAccess(UUID userId) {
+        int updated = securityMapper.updateCredentialStatus(userId, CredentialStatus.LOCKED);
+        if (updated == 0) {
+            throw new IllegalArgumentException("User not found: " + userId); // Or your dedicated UserNotFoundException
+        }
+        tokenDenylistService.revokeAllForUser(userId);
     }
 }

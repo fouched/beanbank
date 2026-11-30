@@ -28,6 +28,8 @@ spring:
     runtime:
       flyway-enabled: true
     events:
+      republish-outstanding-events-on-restart: true
+      completion-mode: delete
       jdbc:
         schema-initialization:
           enabled: false # Set to false so Flyway owns the event_publication DDL in __root
@@ -44,7 +46,7 @@ apex:
     jwt:
       issuer: "https://beanbank.apex"
       access-token-ttl: 15m
-      public-key: classpath:certs/public.pem
-      private-key: classpath:certs/private.pem
+      public-key: ${BEANBANK_PUBLIC_KEY:file:/home/fouche/dev/keys/beanbank/public.pem}
+      private-key: ${BEANBANK_PRIVATE_KEY:file:/home/fouche/dev/keys/beanbank/private.pem}
 
 debug: false

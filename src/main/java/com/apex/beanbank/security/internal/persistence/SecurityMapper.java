@@ -28,4 +28,10 @@ public interface SecurityMapper {
     void assignRoleByName(@Param("userId") UUID userId, @Param("roleName") String roleName);
 
     Set<String> findPermissionsByRoleNames(@Param("roleNames") Set<String> roleNames);
+
+    int updateCredentialStatus(
+            @Param("userId") UUID userId,
+            @Param("status") CredentialStatus status
+    );
+
 }
