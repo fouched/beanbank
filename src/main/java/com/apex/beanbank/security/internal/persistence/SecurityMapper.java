@@ -4,6 +4,7 @@ import com.apex.beanbank.security.internal.CredentialStatus;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -29,7 +30,7 @@ public interface SecurityMapper {
 
     List<String> findRolesByUserId(@Param("userId") UUID userId);
 
-    List<String> findPermissionsByRoleNames(@Param("roleNames") List<String> roleNames);
+    List<String> findPermissionsByRoleNames(@Param("roleNames") Collection<String> roleNames);
 
     int updateCredentialStatus(
             @Param("userId") UUID userId,
