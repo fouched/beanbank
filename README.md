@@ -162,6 +162,8 @@ BeanbankApplication
 
 Flyway migrations will execute automatically during startup.
 
+Additional once-off setup up scripts are excluded from migrations by design. Please see SETUP.md
+
 ---
 
 ## Modulith Documentation
